@@ -4,10 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Điểm Xanh: tính điểm và lập kế hoạch học tập</title>
-<meta name="description" content="Điểm Xanh: tính điểm học kì, cả năm và điểm cần đạt cho học sinh.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--ink:#06303a;--mint:#3df2b0;--blue:#2f8cff;--holo:linear-gradient(110deg,#3df2b0,#7ee8fa 35%,#2f8cff 65%,#3df2b0)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:radial-gradient(at 10% 10%,#b9ffe2,transparent 50%),radial-gradient(at 90% 30%,#b8dcff,transparent 50%),radial-gradient(at 40% 90%,#c4fff6,transparent 50%),#effcfb;background-attachment:fixed}
+section,header,nav,footer{max-width:1040px;margin:auto;padding:40px 18px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:16px}nav a{color:inherit;text-decoration:none;margin-right:14px}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.15;font-weight:800}h2{font-size:1.8rem;margin-bottom:14px}
+.glass{position:relative;overflow:hidden;background:#ffffff8c;border:1px solid #fff;border-radius:20px;backdrop-filter:blur(14px);box-shadow:0 12px 40px #1b7fa52b;padding:20px}
+.glass::after{content:"";position:absolute;top:-60%;left:-80%;width:40%;height:220%;background:linear-gradient(90deg,transparent,#fff9,#9ff8,transparent);transform:rotate(20deg);animation:sweep 7s infinite;pointer-events:none}
+@keyframes sweep{0%,55%{left:-80%}85%,100%{left:170%}}
+@keyframes holo{to{background-position:300% 0}}
+.btn{display:inline-block;border:0;border-radius:99px;padding:11px 22px;font:600 1rem inherit;font-family:inherit;color:var(--ink);background:var(--holo);background-size:300%;animation:holo 6s linear infinite;cursor:pointer;text-decoration:none}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+input,select{font:inherit;padding:7px 9px;border:1px solid #7cc;border-radius:9px;background:#fff;color:var(--ink);max-width:100%}
+:focus-visible{outline:3px solid var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:5px;text-align:left;border-bottom:1px solid #9dd}td input{width:72px}td .tx{width:120px}
+.scroll{overflow-x:auto}.big{font-size:1.25rem;font-weight:800}small{display:block;opacity:.8}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+#toast{text-align:center;position:fixed;bottom:20px;left:50%;translate:-50% 200%;background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;transition:.35s;z-index:9;width:max-content;max-width:92vw;visibility:hidden}
+#toast.on{translate:-50% 0;visibility:visible}
+.fx{position:fixed;top:-30px;font-size:24px;pointer-events:none;animation:fall 2s ease-in forwards;z-index:8}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.q{display:grid;gap:20px;grid-template-columns:3fr 2.4fr;align-items:start}@media(max-width:760px){.q{grid-template-columns:1fr}}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:14px 0}
+.two input,.two select,.one input{display:block;width:100%}.one{display:block;margin:14px 0}#qTX input{width:68px}
+.alt{font:inherit;padding:7px 12px;border:1px solid #9cb;border-radius:9px;background:#fff;color:#1f7a50;cursor:pointer}
+.main{width:100%;font:inherit;font-weight:600;padding:12px;border:0;border-radius:11px;background:#2e8259;color:#fff;cursor:pointer;margin-bottom:10px}
+.res{background:linear-gradient(145deg,#28794f,#1d6340);color:#fff;border-radius:20px;padding:24px}.so{font-size:3.5rem;font-weight:800}
+.line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #fff4;padding:10px 0}.tip{background:#ffffff1c;border-radius:12px;padding:14px}
+.res button{font:inherit;font-weight:600;padding:11px 16px;border-radius:11px;border:1px solid #fff8;background:#ffffff22;color:#fff;cursor:pointer}.res #qCopy{background:#fff;color:#1f7a50}
+#log{max-height:380px;overflow-y:auto;margin:12px 0}.msg{background:#fff;border-radius:14px;padding:9px 13px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:90%}.me{background:#c9f3e4;margin-left:auto}
+textarea{flex:1;min-width:200px;font:inherit;padding:8px;border-radius:9px;border:1px solid #7cc}
+#nhanh .q>.glass,#nhanh .res{background:linear-gradient(120deg,#c6ffe6,#c9f4ff 30%,#cfe0ff 55%,#e4f9ff 75%,#c6ffe6);background-size:300% 300%;animation:holo2 10s ease-in-out infinite;border:2px solid #fff;box-shadow:0 0 30px #3df2b066,0 12px 40px #2f8cff44;color:var(--ink)}
+@keyframes holo2{50%{background-position:100% 100%}}
+#nhanh .res{position:relative;overflow:hidden}#nhanh .line{border-color:#06303a33}#nhanh .tip{background:#ffffffb0}
+#nhanh .main,#nhanh .res button,#nhanh .res #qCopy{background:var(--holo);background-size:300%;color:var(--ink);border:1px solid #fff}
+.find{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:12px;border-radius:16px;background:linear-gradient(110deg,#d5ffec,#d9ecff)}.find input{flex:1;min-width:150px}
+/* Tối ưu Android, iOS, Windows */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:70px}
+body{font-family:'Be Vietnam Pro','Segoe UI',-apple-system,Roboto,system-ui,sans-serif;background-attachment:scroll;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-wrap:break-word}
+.glass{-webkit-backdrop-filter:blur(14px)}
+nav{position:sticky;top:0;z-index:7;max-width:none;justify-content:space-around;align-items:center;background:#effcfbf2;box-shadow:0 2px 12px #1b7fa51f;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}
+nav a{display:inline-block;padding:8px 2px}
+button,.btn,summary,select,a.alt{min-height:44px;touch-action:manipulation}
+input:not([type=checkbox]):not([type=file]),select,textarea{font-size:16px;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:6px}
+summary{padding:10px 0}
+@media(hover:hover){.btn:hover,button:not(:disabled):hover{filter:brightness(1.08)}}
+@media(min-width:1280px){section,header,footer{max-width:1180px}}
+#toast{bottom:calc(20px + env(safe-area-inset-bottom));border-radius:20px}
+@media(max-width:760px){
+section,header,footer{padding:24px 14px}.glass{padding:16px}h2{font-size:1.4rem}
+nav{gap:0;padding-left:10px;padding-right:10px}nav a{margin:0 6px;font-size:.9rem}
+.res{padding:18px}.so{font-size:3rem}
+.btn,.main{width:100%;text-align:center}
+.scroll{overflow:visible}table,tbody{display:block;white-space:normal}thead{display:none}
+#bang tr{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0;padding:12px;background:#ffffffb8;border-radius:14px}
+#bang th,#bang td{border:0;padding:0;min-width:0}
+#bang th{grid-column:1/-1;font-size:1.1rem}
+#bang td::before{display:block;font-size:.8rem;opacity:.75}
+#bang td:nth-of-type(1){grid-column:1/-1}#bang td:nth-of-type(2),#bang td:nth-of-type(3){grid-column:span 3}
+#bang td:nth-of-type(n+4){grid-column:span 2;text-align:center;font-weight:800}
+#bang td:nth-of-type(1)::before{content:"Thường xuyên (cách nhau bằng dấu cách)"}
+#bang td:nth-of-type(2)::before{content:"Giữa kì"}#bang td:nth-of-type(3)::before{content:"Cuối kì"}
+#bang td:nth-of-type(4)::before{content:"HK1"}#bang td:nth-of-type(5)::before{content:"HK2"}#bang td:nth-of-type(6)::before{content:"Cả năm"}
+#bang td input,#bang td .tx{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.glass::after{display:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d6340">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <nav><b class="big">🌿 Điểm Xanh</b><span><a href="#tinh">Tính điểm</a><a href="#ai">Trợ lý AI</a><a href="#congcu">Công cụ</a><a href="#faq">Hỏi đáp</a></span></nav>
@@ -20,12 +90,12 @@
 <section id="loiich"><h2>Lợi ích</h2><div class="grid">
 <div class="glass"><b>Đỡ phải tính tay</b><p>Điểm học kì và cả năm cập nhật ngay khi bạn gõ.</p></div>
 <div class="glass"><b>Thấy môn cần ưu tiên</b><p>Môn thấp nhất hiện ra cùng điểm cuối kì 2 cần đạt.</p></div>
-<div class="glass"><b>Đặt mục tiêu rõ ràng</b><p>Nhập TBM mong muốn để biết giữa kì, cuối kì cần bao nhiêu.</p></div>
+<div class="glass"><b>Hỏi AI khi bí</b><p>Gửi ảnh đề bài hoặc tệp để được giải thích và lên kế hoạch ôn.</p></div>
 </div></section>
 
 <section id="nhanh"><div class="q">
 <div class="glass"><h2>📚 Nhập điểm môn học</h2><small>Theo cách tính điểm đánh giá thường xuyên, giữa kỳ và cuối kỳ.</small>
-<div class="two"><label>Tên môn học<input id="qTen" placeholder="Ví dụ: Toán"></label>
+<div class="two"><label>Tên môn học<select id="qTen"></select></label>
 <label>Loại kết quả<select id="qLoai"><option value="hk">Điểm trung bình học kỳ</option><option value="cn">Điểm trung bình cả năm</option></select></label></div>
 <div id="qHK"><b>Điểm thường xuyên (hệ số 1)</b><div class="row" id="qTX"></div>
 <small>Ô để trống không được tính. Nhập từ 0 đến 10.</small>
@@ -49,8 +119,8 @@
 <label>Học kì <select id="hk"><option value="0">Học kì 1</option><option value="1">Học kì 2</option></select></label>
 </div>
 <div id="chon" class="row"></div>
-<small>Điểm thường xuyên cách nhau bằng dấu cách, ví dụ: 8 7,5 9. Nhập TBM mong muốn của học kì đang chọn, điểm cần đạt sẽ hiện mờ ở ô giữa kì hoặc cuối kì còn trống (nếu trống cả hai là mức cần đạt cho mỗi bài).</small>
-<div class="scroll"><table><thead><tr><th>Môn</th><th>Thường xuyên</th><th>Giữa kì</th><th>Cuối kì</th><th class="mm">🎯 TBM mong muốn</th><th>HK1</th><th>HK2</th><th>Cả năm</th></tr></thead><tbody id="bang"></tbody></table></div>
+<small>Điểm thường xuyên cách nhau bằng dấu cách, ví dụ: 8 7,5 9</small>
+<div class="scroll"><table><thead><tr><th>Môn</th><th>Thường xuyên</th><th>Giữa kì</th><th>Cuối kì</th><th>HK1</th><th>HK2</th><th>Cả năm</th></tr></thead><tbody id="bang"></tbody></table></div>
 <div class="row"><label>Rèn luyện <select id="rl"><option>Tốt</option><option>Khá</option><option>Đạt</option><option>Chưa đạt</option></select></label>
 <label><input type="checkbox" id="nx" checked> Các môn đánh giá bằng nhận xét đều Đạt</label></div>
 <p class="big" id="kq" aria-live="polite"></p>
@@ -62,31 +132,308 @@
 
 <section id="congcu"><h2>Công cụ ôn thi</h2><div class="glass">
 <div id="ai"><b class="big">🤖 Trợ lý AI: hỏi bài và tìm đề</b>
-<div class="find"><input id="mon" placeholder="Môn, ví dụ: Toán 12" aria-label="Môn"><input id="tinhTP" placeholder="Sở hoặc trường" aria-label="Sở hoặc trường"><button class="btn" id="timAI" disabled>🔎 Nhờ AI tìm đề</button><a class="alt" id="tim" target="_blank" rel="noopener" href="https://www.google.com/">Mở Google</a></div>
-<div id="log" aria-live="polite"><div class="msg">Trợ lý AI chưa hoạt động trên bản website này. Bạn vẫn có thể dùng nút Mở Google để tìm đề.</div></div>
-<div class="row"><input type="file" id="tep" disabled accept="image/png,image/jpeg,image/webp,image/gif,.txt,.csv,.md" aria-label="Gửi ảnh hoặc tệp"><button class="alt" id="pt" disabled>📊 Phân tích ma trận đề đã chọn</button>
-<label><input type="checkbox" id="web" disabled> Tìm trên web</label></div>
-<div class="row"><textarea id="hoi" disabled rows="2" placeholder="Nhập câu hỏi..." aria-label="Câu hỏi"></textarea><button class="btn" id="gui" disabled>Gửi</button></div>
-<small>Chức năng hỏi đáp, gửi tệp và phân tích đề cần dịch vụ AI chạy ở máy chủ.</small></div></div>
+<div class="find"><input id="mon" placeholder="Môn, ví dụ: Toán 12" aria-label="Môn"><input id="tinhTP" placeholder="Sở hoặc trường" aria-label="Sở hoặc trường"><button class="btn" id="timAI">🔎 Nhờ AI tìm đề</button><button class="alt" id="tim">Mở Google</button></div>
+<div id="log" aria-live="polite"><div class="msg">Chào bạn! Hãy hỏi bài, gửi ảnh đề hoặc tệp tệp văn bản, hoặc nhờ mình tìm đề trên mạng.</div></div>
+<div class="row"><input id="malop" placeholder="Mã lớp" aria-label="Mã lớp" autocomplete="off"><input type="file" id="tep" accept="image/png,image/jpeg,image/webp,image/gif,.txt,.csv,.md" aria-label="Gửi ảnh hoặc tệp"><button class="alt" id="pt">📊 Phân tích ma trận đề đã chọn</button>
+<label><input type="checkbox" id="web"> Tìm trên web</label></div>
+<div class="row"><textarea id="hoi" rows="2" placeholder="Nhập câu hỏi..." aria-label="Câu hỏi"></textarea><button class="btn" id="gui">Gửi</button></div>
+<small>Bạn đang trò chuyện với AI, không phải người thật. Nội dung gửi đi được chuyển tới Claude của Anthropic, đừng gửi thông tin cá nhân. AI có thể sai.</small></div></div>
 </section>
 
 <section id="faq"><h2>Hỏi đáp</h2><div class="glass">
 <details><summary>Điểm được tính theo quy định nào?</summary><p>Thông tư 22/2021/TT-BGDĐT. Điểm học kì = (tổng thường xuyên + 2 × giữa kì + 3 × cuối kì) ÷ (số bài thường xuyên + 5). Cả năm = (HK1 + 2 × HK2) ÷ 3.</p></details>
 <details><summary>Có bắt buộc IELTS mới được tốt nghiệp đại học không?</summary><p>Không có quy định chung bắt buộc IELTS. Mỗi trường đặt chuẩn đầu ra ngoại ngữ riêng và thường chấp nhận nhiều loại chứng chỉ.</p></details>
-<details><summary>Dữ liệu của tôi có được lưu không?</summary><p>Trang không lưu và không gửi điểm đi đâu, tải lại là mất.</p></details>
+<details><summary>Dữ liệu của tôi có được lưu không?</summary><p>Điểm được lưu theo tài khoản. Khi trang dùng máy chủ, quản trị viên xem được. Riêng tin nhắn và tệp gửi cho trợ lý AI được chuyển tới dịch vụ AI để xử lý.</p></details>
 </div></section>
 <section style="text-align:center"><div class="glass"><h2>Kì này bạn muốn đạt gì?</h2><a class="btn" href="#tinh">Nhập điểm và đặt mục tiêu</a></div></section>
 <footer><small>Điểm Xanh là công cụ tham khảo. Kết quả chính thức do nhà trường công bố.</small></footer>
 <div id="toast" role="status"></div>
 
-<!-- Green AI -->
-<div id="gai" role="dialog" aria-label="Green AI" hidden>
-<div class="gai-top"><div><b>🌿 Green AI</b><small id="gaiState">Chưa hoạt động</small></div><button id="gaiClose" aria-label="Đóng khung chat">×</button></div>
-<div id="gaiLog" aria-live="polite"><p class="gai-m">Trợ lý AI chưa hoạt động trên bản website này.</p></div>
-<div id="gaiWait" role="status" hidden>Đang suy nghĩ…</div>
-<form class="gai-form" id="gaiForm"><input id="gaiInput" disabled placeholder="Nhập câu hỏi..." aria-label="Câu hỏi cho Green AI" maxlength="2000" autocomplete="off"><button id="gaiSend" disabled>Gửi</button></form>
-</div>
-<button id="gaiBtn" aria-expanded="false" aria-controls="gai">💬 Green AI</button>
-<script src="js/app.js"></script>
+<script>
+const $=id=>document.getElementById(id), r1=x=>Math.round((x+1e-9)*10)/10, D={};
+const EL=['Địa lí','GD Kinh tế và PL','Vật lí','Hóa học','Sinh học','Công nghệ','Tin học'];
+let tc=['Vật lí','Hóa học','Sinh học','Tin học'];
+for(let i=6;i<=12;i++)$('lop').add(new Option('Lớp '+i,i));
+$('lop').value=10;
+const subjects=()=>+$('lop').value<10?['Toán','Ngữ văn','Tiếng Anh','GD công dân','Lịch sử và Địa lí','Khoa học tự nhiên','Công nghệ','Tin học']:['Toán','Ngữ văn','Tiếng Anh','Lịch sử','GD Quốc phòng',...tc];
+const get=s=>(D[$('lop').value+s]??=[{tx:'',gk:'',ck:''},{tx:'',gk:'',ck:''}]);
+const num=v=>{const n=Number(String(v).replace(',','.'));return String(v).trim()!==''&&n>=0&&n<=10?n:null};
+function sem(h,ck){
+  const tx=h.tx.trim().split(/[\s;]+/).map(num),g=num(h.gk),c=ck??num(h.ck);
+  if(tx.includes(null)||g===null||c===null)return null;
+  return r1((tx.reduce((a,b)=>a+b,0)+2*g+3*c)/(tx.length+5));
+}
+const year=(a,b)=>a===null||b===null?null:r1((a+2*b)/3);
+function rank(v){
+  const n=x=>v.filter(y=>y>=x).length, all=x=>v.every(y=>y>=x), ok=$('nx').checked;
+  if(ok&&all(6.5)&&n(8)>=6)return'Tốt';
+  if(ok&&all(5)&&n(6.5)>=6)return'Khá';
+  if(n(5)>=6&&all(3.5))return'Đạt';
+  return'Chưa đạt';
+}
+function draw(){
+  const L=+$('lop').value,h=+$('hk').value;
+  $('chon').innerHTML=L>9?'<b>Chọn đúng 4 môn:</b>'+EL.map(s=>`<label><input type="checkbox" value="${s}" ${tc.includes(s)?'checked':''}>${s}</label>`).join(''):'';
+  $('bang').innerHTML=subjects().map(s=>{const d=get(s)[h];return`<tr data-s="${s}"><th>${s}</th>${['tx','gk','ck'].map(k=>`<td><input class="${k}" data-k="${k}" value="${d[k]}" inputmode="${k=='tx'?'text':'decimal'}" aria-label="${s} ${k}"></td>`).join('')}<td></td><td></td><td></td></tr>`}).join('');
+  calc();
+}
+function calc(){
+  const S=subjects(),a=[],b=[],y=[];
+  [...$('bang').rows].forEach(tr=>{
+    const d=get(tr.dataset.s),p=sem(d[0]),q=sem(d[1]),c=year(p,q);
+    [p,q,c].forEach((v,i)=>tr.cells[4+i].textContent=v===null?'–':v.toFixed(1));
+    if(p!==null)a.push(p); if(q!==null)b.push(q); if(c!==null)y.push(c);
+  });
+  const full=v=>v.length==S.length, out=[];
+  if(S.length!=(+$('lop').value<10?8:9))out.push('Hãy chọn đúng 4 môn tự chọn.');
+  else{
+    if(full(a))out.push('HK1: '+rank(a));
+    if(full(b))out.push('HK2: '+rank(b));
+    if(full(y)){const hl=rank(y),g=hl=='Tốt'&&$('rl').value=='Tốt';
+      out.push('Cả năm: '+hl+(g?(y.filter(v=>v>=9).length>=6?' 🏆 Học sinh Xuất sắc':' 🌟 Học sinh Giỏi'):''));}
+  }
+  $('kq').textContent=out.join(' | ')||'Nhập đủ điểm các môn để xem xếp loại.';
+  assess();
+}
+function assess(){
+  const m=$('mt').value,T={k:6.5,g:8,x:9}[m],floor={k:5,g:6.5,x:6.5}[m];
+  const list=subjects().map(s=>{const d=get(s),p=sem(d[0]),q=sem(d[1]);return{s,d,p,q,now:year(p,q)??q??p}}).filter(o=>o.now!==null).sort((x,y)=>x.now-y.now);
+  const need=(o,t)=>{for(let i=0;i<=100;i++){const q=sem(o.d[1],i/10);if(q===null)return'nhập HK2 thường xuyên và giữa kì để tính';if(year(o.p,q)>=t)return'cần cuối kì 2 từ '+(i/10).toFixed(1)}return'không đạt được mốc này dù cuối kì 10'};
+  $('dg').innerHTML=list.length?'<b>Ưu tiên ôn (thấp nhất trước):</b><ul>'+list.slice(0,4).map(o=>`<li>${o.s}: ${o.now.toFixed(1)}. Để đạt ${T}: ${o.p===null?'cần điểm HK1':need(o,T)}</li>`).join('')+`</ul><small>Mục tiêu này cần ít nhất 6 môn từ ${T}, mọi môn từ ${floor}${m=='k'?'':', học lực và rèn luyện Tốt'}${m=='x'?' (Tốt: mọi môn từ 6.5 và 6 môn từ 8)':''}.</small>`:'Chưa có điểm để đánh giá.';
+}
+let tm;
+// Khóa tạm chat AI: đổi thành false để mở lại
+const KHOA_AI=false;
+if(KHOA_AI){
+  ['tep','web','hoi','gui','timAI','pt'].forEach(i=>{if($(i))$(i).disabled=true});
+  $('log').innerHTML='<div class="msg">🔒 Trợ lý AI đang tạm khóa. Bạn vẫn có thể dùng nút Mở Google để tìm đề.</div>';
+}
+const VUI=[
+  {max:5,icon:['🌱','😊','💚','🤝'],n:8,cau:['Hihi, điểm này đang "ngủ nướng" nè 😄 Đánh thức nó dậy thôi, bạn làm được!','Hì hì, hơi khiêm tốn xíu 😊 Mỗi ngày ôn một ít là lên ngay.','Ối, trượt chân nhẹ thôi mà 😄 Đứng dậy đi tiếp, mình tin bạn!']},
+  {max:8,icon:['👏','⭐','💪','🌿'],n:14,cau:['Khá đó nha 👏 Thêm một chút nữa là bứt phá!','Ổn áp lắm 💪 Gỡ vài chỗ còn yếu là lên 8 liền.','Làm tốt rồi đó ⭐ Giữ đà này và tiến thêm bước nữa!']},
+  {max:11,icon:['✨','🎉','🏆','💎'],n:28,cau:['Đỉnh của chóp 🏆 Công sức của bạn tỏa sáng rồi, tiếp tục giữ lửa nhé!','Xuất sắc 🌟 Bạn học thế này thì mục tiêu nào cũng gần, cố lên tiếp!','Quá xịn 🎉 Cho xin vía với! Nhớ nghỉ ngơi rồi chinh phục tiếp nha.']}
+];
+function fun(v){
+  if(v===null)return;
+  const m=VUI.find(x=>v<x.max);
+  $('toast').textContent=m.cau[Math.floor(Math.random()*m.cau.length)];
+  $('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),3200);
+  document.querySelectorAll('.fx').forEach(e=>e.remove());
+  for(let i=0;i<m.n;i++){const e=document.createElement('span');e.className='fx';e.textContent=m.icon[i%4];e.style.left=Math.random()*96+'vw';e.style.animationDelay=Math.random()+'s';document.body.append(e);setTimeout(()=>e.remove(),3200)}
+}
+$('nhanh')?.addEventListener('change',e=>{if(e.target.matches('#qGK,#qCK,#q1,#q2,#qTX input'))fun(num(e.target.value))});
+$('bang').addEventListener('input',e=>{get(e.target.closest('tr').dataset.s)[+$('hk').value][e.target.dataset.k]=e.target.value;calc()});
+$('bang').addEventListener('change',e=>{const k=e.target.dataset.k;if(k!='mt')fun(num(k=='tx'?e.target.value.trim().split(/[\s;]+/).pop():e.target.value))});
+$('chon').addEventListener('change',e=>{if(e.target.checked&&tc.length>=4){e.target.checked=false;return}tc=e.target.checked?[...tc,e.target.value]:tc.filter(s=>s!=e.target.value);draw()});
+['lop','hk'].forEach(i=>$(i).onchange=draw);
+['rl','nx','mt'].forEach(i=>$(i).onchange=calc);
+$('tim').onclick=()=>window.open('https://www.google.com/search?q='+encodeURIComponent(`đề thi và ma trận đề ${$('mon').value} ${$('tinhTP').value}`),'_blank');
+draw();
+
+function addTX(){const n=$('qTX').children.length+1,e=document.createElement('input');e.placeholder='TX '+n;e.setAttribute('aria-label','TX '+n);e.inputMode='decimal';$('qTX').append(e)}
+for(let i=0;i<5;i++)addTX();
+$('qThem').onclick=addTX;
+$('qBot').onclick=()=>{if($('qTX').children.length>1)$('qTX').lastChild.remove()};
+$('qLoai').onchange=()=>{const c=$('qLoai').value=='cn';$('qHK').hidden=c;$('qCN').hidden=!c};
+const show=(so,tt,dn,tip)=>{$('qSo').textContent=so;$('qTT').textContent=tt;$('qDN').textContent=dn;$('qTip').textContent='💡 '+tip};
+$('qTinh').onclick=()=>{
+  const cn=$('qLoai').value=='cn',mt=num($('qMT').value);
+  $('qM').textContent=mt===null?'—':mt.toFixed(1);
+  let kq,dn;
+  if(cn){const a=num($('q1').value),b=num($('q2').value);kq=year(a,b);dn='HK1, HK2'}
+  else{
+    const tx=[...$('qTX').children].map(e=>e.value.trim()).filter(Boolean),h={tx:tx.join(' '),gk:$('qGK').value,ck:$('qCK').value};
+    if(tx.some(v=>num(v)===null))return show('—','Điểm chưa hợp lệ','—','Nhập số từ 0 đến 10.');
+    if(!tx.length)return show('—','Thiếu điểm','—','Cần ít nhất một điểm thường xuyên.');
+    kq=sem(h);dn=tx.length+' TX, giữa kỳ, cuối kỳ';
+    if(!h.ck.trim()&&mt!==null&&num(h.gk)!==null){
+      let i=0;while(i<=100&&sem(h,i/10)<mt)i++;
+      return show('—','Chưa có điểm cuối kỳ',tx.length+' TX, giữa kỳ',i>100?'Cuối kỳ 10 vẫn chưa đạt mục tiêu này.':'Cần cuối kỳ từ '+(i/10).toFixed(1)+' để đạt mục tiêu.');
+    }
+  }
+  if(kq===null)return show('—','Thiếu hoặc sai điểm','—','Kiểm tra lại các ô, điểm từ 0 đến 10.');
+  show(kq.toFixed(1),($('qTen').value||'Môn học')+': '+(cn?'cả năm':'học kỳ'),dn,mt===null?'Đặt mục tiêu để biết còn cách bao xa.':kq>=mt?'Bạn đã đạt mục tiêu, giữ phong độ nhé!':'Còn thiếu '+(mt-kq).toFixed(1)+' điểm so với mục tiêu.');
+  fun(kq);
+};
+$('qMoi').onclick=()=>{document.querySelectorAll('#nhanh input').forEach(e=>e.value='');show('—','Chưa có dữ liệu','—','Nhập điểm để nhận gợi ý học tập.');$('qM').textContent='—'};
+$('qCopy').onclick=async()=>{let m='Đã sao chép kết quả';try{await navigator.clipboard.writeText($('qTT').textContent+' - '+$('qSo').textContent)}catch{m='Trình duyệt không cho sao chép'}$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2000)};
+
+const hist=[];
+const bubble=(t,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;return d};
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+async function send(){
+  const q=$('hoi').value.trim(),f=$('tep').files[0];
+  if((!q&&!f)||$('gui').disabled)return;
+  if(f&&f.size>3e6)return bubble('Tệp quá lớn, hãy chọn tệp dưới 3 MB.');
+  const img=f&&f.type.startsWith('image/');
+  if(f&&!img&&!/\.(txt|csv|md)$/i.test(f.name))return bubble('Chỉ hỗ trợ ảnh, TXT, CSV, MD.');
+  const code=$('malop').value.trim();
+  if(!code)return bubble('Hãy nhập mã lớp do quản trị viên cấp.');
+  $('gui').disabled=true;
+  const mine=bubble(q+(f?'\n📎 '+f.name:''),true),wait=bubble('Đang suy nghĩ...');
+  try{
+    let content=q||'Hãy giải thích nội dung này.';
+    if(f&&!img)content+='\n\nNội dung tệp:\n'+(await f.text()).slice(0,6000);
+    const body={code,messages:[...hist.slice(-8),{role:'user',content}]};
+    if(img)body.image={type:f.type,data:await b64(f)};
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.reply)throw new Error(r.status==429?'Bạn gửi quá nhanh, đợi một phút':d.error||'Chưa kết nối được máy chủ ('+r.status+')');
+    hist.push({role:'user',content},{role:'assistant',content:d.reply});
+    wait.textContent=d.reply;$('hoi').value='';$('tep').value='';
+  }catch(e){mine.style.opacity=.6;wait.textContent='Chưa gửi được: '+e.message}
+  $('gui').disabled=false;$('log').scrollTop=1e9;
+}
+$('timAI').onclick=()=>{
+  if($('gui').disabled)return;
+  const m=$('mon').value.trim(),t=$('tinhTP').value.trim();
+  if(!m)return bubble('Hãy nhập môn cần tìm đề trước nhé.');
+  $('web').checked=true;
+  $('hoi').value=`Tìm đề thi và ma trận đề môn ${m} ${t}. Ghi rõ nguồn và đường dẫn, không tìm thấy thì nói rõ.`;
+  send();
+};
+$('pt').onclick=()=>{
+  if($('gui').disabled)return;
+  if(!$('tep').files[0])return bubble('Hãy chọn ảnh hoặc tệp văn bản đề trước, rồi bấm phân tích.');
+  $('hoi').value='Phân tích đề này: lập ma trận theo chủ đề và mức độ (nhận biết, thông hiểu, vận dụng), ghi rõ số câu; đánh giá độ khó kèm lý do; chỉ ra phần nên ôn trước. Nói rõ đây là ước lượng và phần nào không đọc được.';
+  send();
+};
+$('gui').onclick=send;
+$('hoi').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+</script>
+<!-- Đăng nhập + lưu dữ liệu -->
+<style>
+body.locked>:not(#gate):not(script):not(style){display:none!important}
+#gate{display:none;min-height:100vh;padding:24px 14px;place-items:center}body.locked #gate{display:grid}
+#gate form{width:min(400px,100%)}#gate input:not([type=checkbox]){width:100%;margin:6px 0}
+#gate .btn,#gate .alt{width:100%;margin-top:8px}
+#out{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8}
+</style>
+<div id="gate"><form class="glass" id="auth">
+<h2>🌿 Điểm Xanh</h2><p>Đăng nhập để dùng trang và giữ lại điểm của bạn.</p>
+<input id="em" type="text" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off" minlength="3" maxlength="40" required>
+<input id="pw" type="password" placeholder="Mật khẩu (ít nhất 8 ký tự)" autocomplete="current-password" minlength="8" required>
+<label><input type="checkbox" id="ok"> Khi tạo tài khoản: tôi đồng ý để quản trị viên xem tên và điểm đã lưu (dưới 16 tuổi cần cha mẹ đồng ý).</label>
+<button class="btn" id="in">Đăng nhập</button><button type="button" class="alt" id="up">Tạo tài khoản</button>
+<p id="msg" role="status"></p></form></div>
+<button class="alt" id="out" hidden>Đăng xuất</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+(()=>{
+// Dán 2 giá trị lấy từ Supabase. Chỉ dùng khóa publishable/anon, KHÔNG dùng khóa secret/service_role.
+const SB_URL='', SB_KEY='';
+document.body.classList.add('locked');
+const msg=t=>$('msg').textContent=t;
+const IDS=['lop','hk','rl','mt','qTen','qLoai','qGK','qCK','q1','q2','qMT'];
+let db=null,user=null,timer;
+
+// Khung nhập điểm môn học ghi thẳng xuống bảng học kì ngay khi gõ
+const pick=document.createElement('label');pick.className='one';pick.innerHTML='Ghi vào<select id="qKi"><option value="0">Học kì 1</option><option value="1">Học kì 2</option></select>';
+$('qTinh').before(pick);
+function fill(){
+  const cu=$('qTen').value,S=subjects();
+  $('qTen').replaceChildren(...S.map(m=>new Option(m)));
+  if(S.includes(cu))$('qTen').value=cu;
+}
+function load(){
+  $('qKi').value=$('hk').value;
+  if(!$('qTen').value)return;
+  const d=get($('qTen').value)[+$('hk').value],tx=d.tx.trim()?d.tx.trim().split(/[\s;]+/):[];
+  while($('qTX').children.length<tx.length)addTX();
+  [...$('qTX').children].forEach((e,i)=>e.value=tx[i]??'');
+  $('qGK').value=d.gk;$('qCK').value=d.ck;
+}
+$('nhanh').addEventListener('input',e=>{
+  const t=e.target,k=t.id=='qGK'?'gk':t.id=='qCK'?'ck':t.parentElement.id=='qTX'?'tx':null;
+  if(!k||!$('qTen').value)return;
+  const vals=k=='tx'?[...$('qTX').children].map(x=>x.value.trim()).filter(Boolean):[t.value.trim()];
+  if(vals.some(v=>v&&num(v)===null)){$('qTip').textContent='💡 Điểm phải từ 0 đến 10, ô sai chưa được ghi xuống bảng.';return}
+  get($('qTen').value)[+$('qKi').value][k]=vals.join(' ');
+  $('hk').value=$('qKi').value;draw();
+  $('qTip').textContent='💡 Đã ghi xuống bảng: '+$('qTen').value+', HK'+(+$('qKi').value+1)+'.';
+  later();
+});
+$('qTen').addEventListener('change',load);
+$('qKi').addEventListener('change',()=>{$('hk').value=$('qKi').value;draw();load()});
+['lop','hk','chon'].forEach(i=>$(i).addEventListener('change',()=>{fill();load()}));
+$('bang').addEventListener('input',e=>{if(e.target.closest('tr').dataset.s==$('qTen').value)load()});
+fill();load();
+
+// Chế độ tạm khi chưa có Supabase: tài khoản và điểm chỉ nằm trên trình duyệt này
+function localDb(){
+  const get=(k,d)=>JSON.parse(localStorage.getItem('dx_'+k))??d,set=(k,v)=>localStorage.setItem('dx_'+k,JSON.stringify(v));
+  const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const done=(data,m)=>({data,error:m?{message:m}:null}),open=email=>{set('session',email);const user={id:email,email};return done({user,session:{user}})};
+  const run=async(f)=>{try{return await f()}catch{return done({},'trình duyệt không cho lưu dữ liệu trên máy')}};
+  return{
+    auth:{
+      signUp:({email,password})=>run(async()=>{const k=email.toLowerCase(),a=get('users',{});if(a[k])return done({},'tên này đã có người dùng');const salt=String(Math.random());a[k]={salt,h:await hash(salt+password)};set('users',a);return open(k)}),
+      signInWithPassword:({email,password})=>run(async()=>{const k=email.toLowerCase(),u=get('users',{})[k];return u&&u.h==await hash(u.salt+password)?open(k):done({},'sai tên hoặc mật khẩu')}),
+      getSession:()=>run(async()=>{const e=get('session',null);return done({session:e?{user:{id:e,email:e}}:null})}),
+      signOut:async()=>localStorage.removeItem('dx_session')
+    },
+    from:()=>({
+      select:()=>({eq:(_,id)=>({maybeSingle:()=>run(async()=>done(get('data_'+id,null)))})}),
+      upsert:row=>run(async()=>{set('data_'+row.user_id,{data:row.data});return done({})})
+    })
+  };
+}
+
+async function save(){
+  clearTimeout(timer);timer=null;
+  if(!user)return true;
+  const data={D,tc,nx:$('nx').checked,v:Object.fromEntries(IDS.map(i=>[i,$(i).value])),tx:[...$('qTX').children].map(e=>e.value)};
+  const {error}=await db.from('diem_xanh').upsert({user_id:user.id,email:user.user_metadata?.name??user.email,data,updated_at:new Date().toISOString()});
+  if(error){$('out').textContent='⚠️ Chưa lưu được · Đăng xuất';return false}
+  $('out').textContent='Đăng xuất';return true;
+}
+function later(){if(!user)return;clearTimeout(timer);timer=setTimeout(save,800)}
+['input','change','click'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest('section'))later()}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)save()});
+
+async function enter(u){
+  const {data:row,error}=await db.from('diem_xanh').select('data').eq('user_id',u.id).maybeSingle();
+  if(error)return msg('Không tải được dữ liệu, hãy tải lại trang.');
+  const x=row?.data;
+  if(x?.v){
+    Object.assign(D,x.D);tc=x.tc;$('nx').checked=x.nx;
+    IDS.forEach(i=>$(i).value=x.v[i]??'');
+    while($('qTX').children.length<x.tx.length)addTX();
+    [...$('qTX').children].forEach((e,i)=>e.value=x.tx[i]??'');
+    $('qLoai').onchange();draw();fill();$('qTen').value=x.v.qTen;fill();load();
+  }
+  user=u;document.body.classList.remove('locked');$('out').hidden=false;
+}
+async function auth(isNew){
+  if(!db)return msg('Trang chưa được cấu hình máy chủ lưu trữ.');
+  if(!$('auth').reportValidity())return;
+  if(isNew&&!$('ok').checked)return msg('Hãy đánh dấu đồng ý trước khi tạo tài khoản.');
+  msg('Đang xử lý...');
+  const ten=$('em').value.trim().normalize('NFC');
+  if(ten.length<3)return msg('Tên đăng nhập cần ít nhất 3 ký tự.');
+  let email=ten.toLowerCase();
+  // Supabase bắt buộc dạng email, nên tên được đổi thành một địa chỉ nội bộ
+  if(SB_URL)email=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email)))].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')+'@diemxanh.local';
+  const c={email,password:$('pw').value,options:{data:{name:ten}}};
+  const {data,error}=await (isNew?db.auth.signUp(c):db.auth.signInWithPassword(c));
+  if(error)return msg('Không thành công: '+error.message);
+  if(!data.session)return msg('Cần tắt Confirm email trong Supabase thì mới đăng nhập bằng tên được.');
+  msg('');enter(data.user);
+}
+$('auth').onsubmit=e=>{e.preventDefault();auth(false)};
+$('up').onclick=()=>auth(true);
+$('out').onclick=async()=>{if(!await save()&&$('out').dataset.sure!='1'){$('out').dataset.sure='1';$('out').textContent='Chưa lưu được, bấm lần nữa để vẫn đăng xuất';return}await db.auth.signOut();location.reload()};
+
+if(!SB_URL){
+  db=localDb();
+  $('ok').parentElement.lastChild.textContent=' Tôi hiểu tài khoản và điểm chỉ được lưu trên máy này.';
+  msg('Đang lưu trên máy này: quản trị viên chưa nhận được dữ liệu. Đừng dùng mật khẩu bạn dùng ở nơi khác.');
+}else if(SB_KEY&&window.supabase)db=window.supabase.createClient(SB_URL,SB_KEY);
+else msg('Không kết nối được máy chủ, hãy kiểm tra mạng và khóa Supabase.');
+db?.auth.getSession().then(({data})=>{if(data?.session)enter(data.session.user)});
+})();
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+<style>#timAI,label:has(>#web){display:none}</style>
 </body>
 </html>
