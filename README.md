@@ -5,7 +5,7 @@ Website tĩnh, không cần cài đặt hay build.
 ## Đưa lên Netlify
 1. Giải nén file ZIP.
 2. Mở https://app.netlify.com/drop và đăng nhập.
-3. Kéo cả thư mục diem-xanh (thư mục chứa index.html) vào trang.
+3. Kéo cả thư mục vừa giải nén (có index.html ở ngay bên trong) vào trang.
 4. Netlify trả về địa chỉ web. Có thể đổi tên trong phần cài đặt site.
 
 ## Không hoạt động ở bản này
